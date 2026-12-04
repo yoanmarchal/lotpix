@@ -202,7 +202,7 @@ jobs:
         run: |
           TOOLS="$HOME/.cache/.cargo-packager/AppImage"
           mkdir -p "$TOOLS"
-          curl -fsSL -o "$TOOLS/AppRun-$(uname -m)"             "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-$(uname -m)"
+          curl -fsSL -o "$TOOLS/AppRun-$(uname -m)" "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-$(uname -m)"
           chmod 755 "$TOOLS/AppRun-$(uname -m)"
 
       - name: Build installers
