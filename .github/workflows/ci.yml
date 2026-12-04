@@ -42,13 +42,24 @@ jobs:
           [ "$TOOLCHAIN" = "$ACTIVE" ] || rustup toolchain uninstall "$TOOLCHAIN"
         done
 
-    - name: Cache Rust build
+    # Trial: kache caches compiled crates, rust-cache only keeps ~/.cargo (registry, cargo-packager)
+    - name: Cache Cargo registry
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
-        # Partagé avec release.yml (même valeur que l'ancienne clé, basée sur le nom du job)
-        shared-key: build
-        # Les PRs relisent le cache de main sans en écrire un : la limite de 10 Go du dépôt n'est plus saturée
+        # Own key: release.yml still restores the "build" key and expects target/ in it
+        shared-key: registry
+        cache-targets: false
         save-if: ${{ github.ref == 'refs/heads/main' }}
+
+    - name: Cache compiled crates
+      uses: kunobi-ninja/kache-action@061011817fd04b0e460f79d6bb3c115b1fc8f029 # v1
+      with:
+        # Keeps the store on the workspace volume (needed on Windows runners)
+        cache-dir: ${{ runner.temp }}/kache
+        # Saved on every run during the trial, so a re-run of the PR measures a warm cache.
+        # Before merging: ${{ github.ref == 'refs/heads/main' }}, like rust-cache
+        save-cache: true
+        pr-comment: false
 
     - name: Check formatting
       run: cargo fmt --check
