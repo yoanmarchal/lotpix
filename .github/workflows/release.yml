@@ -195,6 +195,16 @@ jobs:
         if: env.SIGNPATH_SIGNING == 'true'
         run: cp signed-app/lotpix.exe target/release/lotpix.exe
 
+      # cargo-packager downloads AppRun with mode 764, which cp turns into 744 in the AppDir.
+      # The AppImage plugin (its "continuous" release) now rejects that: provide AppRun with 755
+      - name: Provide AppRun for the AppImage
+        if: runner.os == 'Linux'
+        run: |
+          TOOLS="$HOME/.cache/.cargo-packager/AppImage"
+          mkdir -p "$TOOLS"
+          curl -fsSL -o "$TOOLS/AppRun-$(uname -m)"             "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-$(uname -m)"
+          chmod 755 "$TOOLS/AppRun-$(uname -m)"
+
       - name: Build installers
         run: cargo packager --release --formats "${{ matrix.formats }}"
 
