@@ -2407,9 +2407,9 @@ checksum = "7f66e8d5d03f609abc3a39e6f08e4164ebf1447a732906d39eb9b99b7919ef39"
 
 [[package]]
 name = "lucide-icons"
-version = "1.88.0"
+version = "1.89.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67aecbc9bb33f67c18e9300eeb43323ef396e1c845929d2c2e58e6d878209a02"
+checksum = "1e41890c65e95d103aeadb1afd58384665f3d27f63829f7b39dcfdfd6079cf2a"
 dependencies = [
  "iced",
 ]
