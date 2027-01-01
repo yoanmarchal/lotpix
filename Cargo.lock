@@ -2352,7 +2352,7 @@ dependencies = [
 
 [[package]]
 name = "lotpix"
-version = "2.0.59"
+version = "2.0.60"
 dependencies = [
  "chrono",
  "directories",
